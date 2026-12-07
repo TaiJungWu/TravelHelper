@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12/12 台北晴光・大稻埕・中山聖誕散策｜旅行手札</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --bg-dot: #E7DDD0;
+      --paper: #FFFDF9;
+      --paper-alt: #F5EFE4;
+      --ink: #2C2A29;
+      --muted: #7A7067;
+      --border: #E5DACB;
+      --accent: #C86D51;
+      --accent-soft: #FBF0EC;
+      --sage: #52796F;
+      --sage-soft: #EDF4F1;
+      --indigo: #3D5A80;
+      --indigo-soft: #EEF3F8;
+      --amber: #B7791F;
+      --amber-soft: #FDF6E7;
+      --hero-bg: linear-gradient(135deg, #F7EFE2 0%, #EFE4D2 100%);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 56px;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Hiragino Sans", sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+    }
+    .back-link:hover { color: var(--ink); border-color: var(--accent); }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .hero {
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 26px 22px;
+      box-shadow: 0 8px 24px rgba(44, 42, 41, 0.06);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .hero-stamp {
+      display: inline-block;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: rgba(255,253,249,0.6);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: "Noto Serif TC", "PMingLiU", "Georgia", serif;
+      font-size: clamp(24px, 4vw, 32px);
+      letter-spacing: 0.4px;
+      line-height: 1.3;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero-summary {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: rgba(255, 253, 249, 0.72);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .notebook-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      box-shadow: 0 2px 10px rgba(44, 42, 41, 0.03);
+    }
+    .card-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .drawer-panel summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--paper-alt);
+    }
+    .drawer-panel summary::-webkit-details-marker { display: none; }
+    .drawer-body { padding: 14px 18px; border-top: 1px dashed var(--border); }
+    .fh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .fh-item {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--paper);
+      font-size: 13px;
+    }
+    .fh-kind {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      margin-right: 6px;
+    }
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .pack-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--paper-alt);
+      cursor: pointer;
+    }
+    .pack-item input { accent-color: var(--sage); width: 16px; height: 16px; }
+    .pack-item.done span { text-decoration: line-through; color: var(--muted); }
+    .controls-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(44, 42, 41, 0.06);
+    }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--ink); }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill.active-sage { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--ink);
+      min-width: 210px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .day-section { margin-bottom: 24px; }
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 0 4px 8px;
+      border-bottom: 2px dashed var(--border);
+      margin-bottom: 14px;
+    }
+    .day-title {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .day-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 8px;
+      font-family: sans-serif;
+    }
+    .day-stay { font-size: 13px; color: var(--muted); }
+    .day-stay a { color: var(--indigo); text-decoration: none; font-weight: 600; }
+    .day-note {
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--border);
+      margin-left: 10px;
+    }
+    .stop-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(44, 42, 41, 0.035);
+      break-inside: avoid;
+    }
+    .stop-card::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 3px solid var(--accent);
+    }
+    .stop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stop-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stamp-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1.5px solid currentColor;
+      flex-shrink: 0;
+    }
+    .tone-accent { color: var(--accent); background: var(--accent-soft); }
+    .tone-sage { color: var(--sage); background: var(--sage-soft); }
+    .tone-indigo { color: var(--indigo); background: var(--indigo-soft); }
+    .tone-amber { color: var(--amber); background: var(--amber-soft); }
+    .stop-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .stop-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .stop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 0;
+      font-size: 12px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--paper-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .chip-rain { background: var(--indigo-soft); color: var(--indigo); border-color: transparent; font-weight: 600; }
+    .chip-book { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(82, 121, 111, 0.25);
+    }
+    .map-btn:hover { background: var(--sage); color: #fff; }
+    .stop-notes { margin-top: 10px; font-size: 13.5px; display: grid; gap: 6px; }
+    .note-box {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .note-must { background: var(--sage-soft); border-left: 3px solid var(--sage); }
+    .note-avoid { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .note-review { background: var(--amber-soft); border-left: 3px solid var(--amber); }
+    .refs-details {
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .refs-details summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+    .ref-card {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .ref-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .ref-head a { color: var(--accent); text-decoration: none; }
+    .ref-head a:hover { text-decoration: underline; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--paper);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 16px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .controls-bar { display: none !important; }
+      .hero, .notebook-card, .stop-card, .drawer-panel { box-shadow: none; }
+      details { display: block; }
+      .day-section { display: block !important; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 20px 16px; }
+      .timeline { padding-left: 16px; margin-left: 4px; }
+      .stop-card::before { left: -23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../../index.html">← 回到歷年旅程手札館</a>
+      <div class="action-row">
+        <button class="btn-ghost" type="button" onclick="toggleAllRefs(true)">展開所有參考食記</button>
+        <button class="btn-ghost" type="button" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <span class="hero-stamp">旅・行・手・札</span>
+      <h1>12/12 台北晴光・大稻埕・中山聖誕散策</h1>
+      <div class="hero-meta">
+        <span>📍 台北（晴光商圈 / 迪化街 / 捷運中山站）</span>
+        <span>📅 2026-12-12（1 天）</span>
+        <span>👥 朋友聚會（下午彈性集合）</span>
+        
+      </div>
+      <p class="hero-summary">下午從晴光商圈現烤脆皮可麗餅與迪化街百年肉紙出發，傍晚 17:00 準時赴 waku waku kitchen 搶限量酸種披薩，飯後漫步心中山線形公園看 10 米寶可夢皮卡丘聖誕樹與夜光台北燈海。</p>
+    </header>
+
+    <div id="optional-sections"></div>
+
+    <div class="controls-bar">
+      <div id="day-tabs" class="tab-row"></div>
+      <div class="filter-row">
+        <div id="cat-filters" class="tab-row" style="margin-bottom:0;"></div>
+        <input id="search-input" class="search-box" type="search" placeholder="搜尋店名、必點、避雷或筆記…">
+      </div>
+    </div>
+
+    <main id="itinerary-root"></main>
+
+    <footer id="footer-meta"></footer>
+  </div>
+
+  <script id="trip-data" type="application/json">{"trip": {"slug": "2026-12-12_taipei-zhongshan-xmas", "title": "12/12 台北晴光・大稻埕・中山聖誕散策", "destination": "台北（晴光商圈 / 迪化街 / 捷運中山站）", "start_date": "2026-12-12", "end_date": "2026-12-12", "days_count": 1, "companions": "朋友聚會（下午彈性集合）", "summary": "下午從晴光商圈現烤脆皮可麗餅與迪化街百年肉紙出發，傍晚 17:00 準時赴 waku waku kitchen 搶限量酸種披薩，飯後漫步心中山線形公園看 10 米寶可夢皮卡丘聖誕樹與夜光台北燈海。", "tips": "1. 集合時間與地點待確認：建議下午 13:30–14:30 間約在「捷運中山國小站 1 號出口（近亞當他媽可麗餅）」或「捷運大橋頭站（先買江記華隆）」最順路。\n2. 打烊時間關鍵：江記華隆週六只開到 19:00，務必在 17:00 晚餐前買完；亞當他媽可麗餅開到 20:30，若太晚集合可改作晚餐後彈性備案。\n3. waku waku kitchen 17:00 有第二波每日限量 20 份酸種披薩，入座請先掃 QR Code 下單！", "status": "planned", "currency": "TWD", "budget_total": null, "overall_rating": null, "post_trip_summary": ""}, "public_safe": true, "generated_at": "2026-12-07 13:57", "flights_hotels": [], "packing_list": [], "days": [{"day_number": 1, "date_str": "2026-12-12", "title": "晴光可麗餅 × 江記華隆 × 中山皮卡丘聖誕樹 × waku waku kitchen", "stay_name": "", "stay_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%EF%BC%88%E6%99%B4%E5%85%89%E5%95%86%E5%9C%88+%2F+%E8%BF%AA%E5%8C%96%E8%A1%97+%2F+%E6%8D%B7%E9%81%8B%E4%B8%AD%E5%B1%B1%E7%AB%99%EF%BC%89", "day_note": "動線由北往南（晴光商圈 → 迪化街北段 → 捷運中山站），皆在橘線與紅線相鄰 1～2 站內，最後散步賞夜燈不走回頭路。"}], "items": [{"id": 1, "day_number": 1, "start_time": "下午（待定）", "end_time": "", "category": "transport", "category_label": "交通移動", "stamp": "行", "tone": "indigo", "title": "下午彈性集合點（地點待定）", "area": "捷運中山國小站 / 民權西路站 / 大橋頭站", "address": "", "maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E5%8D%88%E5%BD%88%E6%80%A7%E9%9B%86%E5%90%88%E9%BB%9E%EF%BC%88%E5%9C%B0%E9%BB%9E%E5%BE%85%E5%AE%9A%EF%BC%89+%E6%8D%B7%E9%81%8B%E4%B8%AD%E5%B1%B1%E5%9C%8B%E5%B0%8F%E7%AB%99+%2F+%E6%B0%91%E6%AC%8A%E8%A5%BF%E8%B7%AF%E7%AB%99+%2F+%E5%A4%A7%E6%A9%8B%E9%A0%AD%E7%AB%99+%E5%8F%B0%E5%8C%97%EF%BC%88%E6%99%B4%E5%85%89%E5%95%86%E5%9C%88+%2F+%E8%BF%AA%E5%8C%96%E8%A1%97+%2F+%E6%8D%B7%E9%81%8B%E4%B8%AD%E5%B1%B1%E7%AB%99%EF%BC%89", "transport_note": "建議約捷運中山國小站 1 號出口（亞當他媽週六 13:30 開賣）；若偏晚（15:00 後）才集合，建議改直接約捷運大橋頭站先買江記華隆。", "opening_hours": "", "booking_required": false, "booking_ref": "", "estimated_cost": null, "actual_cost": null, "currency": "TWD", "is_rain_backup": false, "must_try": "", "avoid_notes": "", "public_note": "目前集合時間與確切地點尚未最終拍板，以下時間為建議抓法，可依當天大家方便彈性調整，唯一固定節點為 17:00 waku waku kitchen 訂位。", "private_note": "", "rating": null, "post_trip_review": "", "refs": []}, {"id": 2, "day_number": 1, "start_time": "13:30 - 14:30", "end_time": "", "category": "cafe", "category_label": "咖啡甜點", "stamp": "咖", "tone": "amber", "title": "亞當他媽可麗餅", "area": "晴光商圈（農安街2巷21號）", "address": "台北市中山區農安街2巷21號", "maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%9E%E7%95%B6%E4%BB%96%E5%AA%BD%E5%8F%AF%E9%BA%97%E9%A4%85+%E8%BE%B2%E5%AE%89%E8%A1%972%E5%B7%B721%E8%99%9F", "transport_note": "捷運中山國小站 1 號出口步行約 3 分鐘；往下一站可從中山國小站搭橘線 2 站到大橋頭站（約 6 分鐘）。", "opening_hours": "週六 13:30–20:30（平日為 15:30 開）", "booking_required": false, "booking_ref": "", "estimated_cost": null, "actual_cost": null, "currency": "TWD", "is_rain_backup": false, "must_try": "現點現做薄脆餅皮可麗餅（甜食與鹹食口味皆豐富、內餡紮實新鮮）。", "avoid_notes": "老闆娘單人現做，人多時需耐心排隊；無內用座位建議現場趁熱吃，放涼餅皮會變軟。注意吃完別太飽以免影響 17:00 晚餐。", "public_note": "若當天大家比較晚才能集合，此站週六開到 20:30，也可以調成晚餐後再搭車過來當飯後甜點（已同時附註為彈性備案）。", "private_note": "", "rating": null, "post_trip_review": "", "refs": [{"id": 5, "platform": "blogs", "platform_label": "食記文章", "title": "亞當他媽可麗餅", "content": "# 亞當他媽可麗餅\n\n亞當他媽可麗餅 is a dining and drinking in Taipei, Taiwan.\n\n## Overview\n\n這家可麗餅攤位提供多樣化的甜點與鹹食選擇，餅皮現點現做且口感薄脆，內餡用料紮實且新鮮。老闆娘態度親切且友善，雖然因單人製作可能需要等待，且人潮較多時排隊時間較長。由於沒有內用區，建議外帶，且餅皮放涼後可能會變軟。\n\n## Location\n\n- **Address:** No. 21號, Lane 2, Nong'an St, 10491, Taiwan\n- **Area:** Taipei, Taiwan\n- **Coordinates:** 25.06435, 121.523079\n\n## Details\n\n- **Categories:** Dining and Drinking\n- **Rating:** 4.9 out of 5 from 675 reviews\n\n## Opening hours\n\n| Day | Hours |\n| --- | --- |\n| Monday | 3:30–8:30 PM |\n| Tuesday | 3:30–8:30 PM |\n| Wednesday | 3:30–8:30 PM |\n| Thursday | 3:30–8:30 PM |\n| Friday | 3:30–8:30 PM", "url": "https://exa.ai/library/place/4zp4vgzmcyj", "author": "", "date_badge": "2026/11/27", "must_try": "", "warnings": ""}, {"id": 8, "platform": "blogs", "platform_label": "食記文章", "title": "日本旅客也瘋狂！晴光商圈10大銅板美食", "content": "作者：網路溫度計｜責任編輯：鄒昀孝\n發佈時間：2026.06.14 03:00\n最後更新時間：2026.06.08 12:04\n作者 ： 網路溫度計 ｜ 責任編輯 ： 鄒昀孝\n發佈時間： 2026.06.14 03:00\n最後更新時間： 2026.06.08 12:04\n晴光商圈一直以來都是附近上班族與在地居民的日常廚房。（圖／翻攝自各粉專、官網）\n日本旅客也瘋排！晴光美食從早吃到晚\n隱身在中山北路、林森北路與民權東路一帶的晴光商圈，一直以來都是附近上班族與在地居民的日常廚房。這個街區涵蓋了白天的晴光市場（攤販集中場），以及傍晚接力登場的雙城街夜市，幾乎包辦了周邊居民一整天的覓食選項。不只是在地人下班會來解決晚餐，近期現場也常看到日本旅客手裡拿著導覽或看著手機地圖在排隊，不少熱門攤位甚至貼心地準備了日文菜單，成為日本觀光客朝聖台灣在地庶民小吃的一站。\n拋開網路上的爆紅濾鏡，晴光商圈的魅力其實很簡單，就是「選擇多、消費不浮誇」的台式日常口味。這裡多數的麵攤、夜市熱食與甜點，不少仍落在百元上下，甜點與小吃則多以銅板價為主。從白天的乾意麵，到晚上的現包水餃、海鮮粥，它提供了一種待在精華區裡，最沒有消費壓力的覓食方式。\n《網路溫度計DailyView》透過輿情分析軟體 《KEYPO大數據關鍵引擎》 ，統計了晴光商圈與雙城街夜市周邊近兩年的網路討論度，整理出大家最常提起的十家熱門店鋪。如果你", "url": "https://news.tvbs.com.tw/travel/3220271", "author": "網路溫度計", "date_badge": "2026/06/14", "must_try": "", "warnings": ""}, {"id": 6, "platform": "blogs", "platform_label": "食記文章", "title": "2026台北晴光商圈美食推薦》不只黃記魯肉飯！10大高CP值小吃排行曝，這家紅豆餅「餡料塞成小山」一咬爆漿", "content": "隱身在中山北路、林森北路與民權東路一帶的晴光商圈，一直以來都是附近上班族與在地居民的日常廚房。這個街區涵蓋了白天的晴光市場（攤販集中場），以及傍晚接力登場的雙城街夜市，幾乎包辦了周邊居民一整天的覓食選項。不只是在地人下班會來解決晚餐，近期現場也常看到日本旅客手裡拿著導覽或看著手機地圖在排隊，不少熱門攤位甚至貼心地準備了日文菜單，成為日本觀光客朝聖台灣在地庶民小吃的一站。\n拋開網路上的爆紅濾鏡，晴光商圈的魅力其實很簡單，就是「選擇多、消費不浮誇」的台式日常口味。這裡多數的麵攤、夜市熱食與甜點，不少仍落在百元上下，甜點與小吃則多以銅板價為主。從白天的乾意麵，到晚上的現包水餃、海鮮粥，它提供了一種待在精華區裡，最沒有消費壓力的覓食方式。\n《網路溫度計DailyView》透過輿情分析軟體《KEYPO大數據關鍵引擎》，統計了晴光商圈與雙城街夜市周邊近兩年的網路討論度，整理出大家最常提起的十家熱門店鋪。如果你正好路過附近卻不知道該吃哪一家，不妨直接從這份名單裡挑挑看。\n晴光商圈美食推薦No.10 晴光意麵\n走進晴光市場，如果想尋找最道地的老台北味，直奔第9號攤的晴光意麵準沒錯。這家傳承多年的老字號麵店，不僅在2025年入選全台小吃指南「500碗」，連國際名廚江振誠受訪時也將它列為個人外送的最愛名單，低調的攤位藏著連名廚都讚賞的老派經典味道。\n雖然市場攤位的內用座位不多，但招牌的乾意麵份量很夠，", "url": "https://www.storm.mg/lifestyle/11138189", "author": "網路溫度計 DailyView", "date_badge": "2026/06/06", "must_try": "", "warnings": ""}]}, {"id": 3, "day_number": 1, "start_time": "14:45 - 15:45", "end_time": "", "category": "shopping", "category_label": "逛街伴手禮", "stamp": "買", "tone": "amber", "title": "江記華隆商行（買肉乾・肉紙）", "area": "大稻埕迪化街北段（迪化街一段311號）", "address": "台北市大同區迪化街一段311號", "maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E8%A8%98%E8%8F%AF%E9%9A%86+%E8%BF%AA%E5%8C%96%E8%A1%97%E4%B8%80%E6%AE%B5311%E8%99%9F", "transport_note": "捷運大橋頭站 1 號出口步行約 5–6 分鐘；買完可搭計程車/Uber 8 分鐘到中山站，或捷運大橋頭→民權西路轉紅線至中山站（約 15 分鐘）。", "opening_hours": "週一～週六 08:00–19:00（週日 08:00–18:00）", "booking_required": false, "booking_ref": "", "estimated_cost": null, "actual_cost": null, "currency": "TWD", "is_rain_backup": false, "must_try": "香脆杏仁豬肉紙（180g 約 $390）、原味豬肉紙（200g 約 $390）、菲力豬肉乾（300g 約 $360）、鯛魚／櫻花蝦杏仁紙；老闆大方常提供現場試吃。", "avoid_notes": "19:00 就打烊且下午 14:00 後排隊人較多，務必安排在 17:00 晚餐前購買！杏仁肉紙極薄脆易碎，買完請手提勿重壓或塞進緊繃背包；2026/10 起已調整部分售價。", "public_note": "時間充裕的話可順路往迪化街中南段散步小逛一下再前往中山站。", "private_note": "", "rating": null, "post_trip_review": "", "refs": [{"id": 25, "platform": "blogs", "platform_label": "食記文章", "title": "迪化街三十年老店江記華隆，0.02公分杏仁肉紙與伴手禮採購建議 - 愛七桃玩台灣", "content": "把豬肉做成0.02公分透光紙片的台灣肉乾工藝天花板\n★★★★☆ 4.3\n⏱️ 建議停留時間\n30 分鐘（快閃 15、悠閒 45）\n🗓️ 最佳到訪時段\n非年節期間的平日上午，貨源最足且免排隊\n香脆杏仁豬肉紙 (薄如蟬翼、入口即碎、堅果香氣濃郁)、菲力豬肉乾 (厚實多汁、口感軟嫩不卡牙)、黑胡椒牛肉乾 (濕潤入味、胡椒香氣重、越嚼越香)\n肉紙技術獨步全台，薄脆口感無可替代\n肉乾類產品保留肉汁，不會乾柴難咬\n位於迪化街北段，保留老台北傳統氛圍\n包裝精美，非常適合送禮\n價格連年調漲，CP值見仁見智\n肉紙極易碎，攜帶需非常小心\n年節期間排隊人潮極為恐怖，需數小時\n僅收現金，對觀光客較不便\n伴手禮採購者： 包裝體面，知名度高，送禮絕對不失禮\n國外觀光客： 獨特的肉紙口感是台灣限定的味覺體驗\n食用指南：訂位與規則\n📞 訂位/候位策略\n📝 價位與用餐規則\n主餐/低消： 杏仁豬肉紙約$370/包，肉乾類約$300-580/包\n服務費： 無服務費\n用餐時限： 無 (外帶店)\n低消規定： 無低消\n付款方式： 現金Only (Cash Only)\n其他備註： 商品售出概不退換，購買前請確認口味與包裝完整性\n老饕必點 / 菜單推薦\n香脆杏仁豬肉紙 (招牌必點，口感酥脆)\n菲力豬肉乾 (軟嫩多汁，老少咸宜)\n黑胡椒牛肉乾 (香辣夠味，配酒絕佳)\n不一樣肉乾 (厚切口感，嚼勁十足)\n台北大橋橋下停車場 步行約2", "url": "https://playtw.i7tou.com/taipei-jiangji-hualong", "author": "", "date_badge": "2026/08/21", "must_try": "", "warnings": ""}, {"id": 27, "platform": "blogs", "platform_label": "食記文章", "title": "台北必買伴手禮清單：在地人回購十年的8間店與購買時機", "content": "如果你只留半天買伴手禮，鳳梨酥配牛軋糖就能解決八成送禮需求，其他都是錦上添花。這份清單不是從別人部落格抄來的，是我這些年幫同事帶貨、逢年過節送禮踩過雷之後留下的口袋名單。下面會直接把店名、地址、參考價、營業時間攤開講，也會告訴你哪些東西根本帶不上飛機。\n先掃一眼，幫你省下找資料的時間\n台北必買怎麼挑？先想清楚送禮對象與保存期限\n台北必買伴手禮排行：8 間我實際回購的店\n什麼是台北必買的隱藏版？迪化街老舖尋寶路線\n如何挑選不踩雷的台北必買茶葉？\n台北車站與機場的台北必買：趕時間的採購路線\n台北必買常見問題\n買伴手禮最怕兩件事：買了對方不吃，或是買了結果在行李箱裡爛掉。所以順序應該是先確定送給誰，再決定買什麼，最後才看預算。\n送長輩的話，傳統鳳梨酥（冬瓜餡那種）、綠豆糕、烏龍茶這類偏甜或偏雅的最安全。送同事、送朋友，反而要挑獨立包裝、好分食的，牛軋糖跟豬肉紙就是這種角色。如果對方是外國朋友，茶葉的接受度比你想像中高，尤其是包種茶那種清香型的，配西式甜點也不衝突。\n保存期限這件事，很多人到機場才發現\n鳳梨酥常溫大概兩到四週。微熱山丘的土鳳梨酥因為不加防腐劑，賞味期更短，大約兩週。牛軋糖常溫一到兩個月沒問題。豬肉紙、肉乾開封後最好冷藏，沒開封也要放陰涼處。綠豆糕最麻煩，冷藏三到五天內要吃完，不適合當長途旅行的伴手禮。\n還有一個很少人提的坑： 含肉的產品帶不進某些國家 。日本、澳洲、紐西蘭對", "url": "https://www.lunaexplorer.tw/chapter/37443939", "author": "", "date_badge": "2026/10/22", "must_try": "", "warnings": ""}, {"id": 32, "platform": "blogs", "platform_label": "食記文章", "title": "台北高級伴手禮怎麼選？10款送禮有面子的精選推薦", "content": "1. 微熱山丘鳳梨酥\n2. 佳德鳳梨酥\n3. 老天祿滷味\n4. 江記華隆肉乾\n6. 李亭香餅店\n9. 路易莎咖啡禮盒\n10. 台北101紀念品\n如何挑選最適合的台北高級伴手禮？\n我過去三年因為工作關係，三不五時就要買伴手禮送客戶或朋友，台北能叫得出名號的店我幾乎都跑過。說真的，有些名店賣的是名氣，但送出去不一定有面子；有些低調的老店，反倒讓收禮的人驚喜連連。這篇我直接把我口袋名單裡的10款高級伴手禮攤開來講，附上價格、地址、還有我個人實際購買的經驗，幫你省下踩雷的學費。\n1. 微熱山丘鳳梨酥——經典不敗的送禮首選\n微熱山丘大概是全台知名度最高的鳳梨酥品牌了。他們的土鳳梨酥酸度明顯，吃得到鳳梨纖維，和傳統冬瓜餡的甜膩完全不同。我第一次去民生東路的本店，被他們大方的試吃嚇到——一進門就奉上一整塊鳳梨酥配一杯烏龍茶，而且沒買也沒關係。他們家的包裝是棉紙袋加束口，很素雅，送外國客戶特別合適。\n我個人最推薦的是 微熱山丘官方網站 上訂購，可以指定到貨時間，不用專程到店裡排隊。不過如果你是現場買，民生店下午人潮較少，建議那時候去。\n2. 佳德鳳梨酥——排隊也要買的台北名產\n說到佳德，大家都會想到那個排到巷尾的隊伍。我親身體驗過一次，下午兩點到，排了快一個小時。不過剛出爐的鳳梨酥熱騰騰的，外酥內軟，奶香味很重，我覺得比常溫的好吃很多。他們的鳳梨酥偏甜，老人家可能更愛這種傳統口味。但要注意週日沒開", "url": "https://www.ethanadventures.tw/blogs/9631920", "author": "", "date_badge": "2026/10/05", "must_try": "", "warnings": ""}, {"id": 35, "platform": "blogs", "platform_label": "食記文章", "title": "江記華隆肉乾肉紙 - 本舖公告", "content": "0 加入成功！！ 加入失敗！！\n鯛魚杏仁紙(100g) 售價320\n杏仁豬肉+杏仁鯛魚紙... 售價710\n櫻花蝦+鯛魚杏仁紙超... 售價740\n香脆杏仁豬肉紙(180g) 售價390\n原味豬肉紙(200g) 售價390\n菲力豬肉乾(300g) 售價360\n江記華隆2026年商品售價調整公告。\n2026-09-01\n敬愛的江記華隆客戶，感謝您長期的愛護與支持，由於近期肉品、原物料、包材、人力基本工資及各項營運成本費用持續上漲。在此正式通知於2026年10月1日起，江記華隆產品價格調漲。2026年09月30日以前出貨...\n沙拉油致癌物「苯駢芘（BaP）說明\n2026-07-14\n針對近期代工大廠「中聯油脂」生產的大豆沙拉油，被驗出一級致癌物「苯駢芘（BaP）」超標事件，經過檢驗，我們所使用的油品並未檢驗出異常，報告如附件。\n2027年農曆年節訂購說明\n2026-05-22\n敬愛的客戶您好：    2027年農曆過年訂單，網站將於2026.12.14起，每日早上09:00至下午15:00接受預訂，每項商品都有限量供應，熱門商品(杏仁豬肉紙)會限制每日最大購買量40包以及3日內無法再...\n豬肉生肉肉品使用聲明\n2025-10-22\n江記華隆營業時間變更\n2023-08-09\n敬愛的客戶您好：營業時間如下：周一~周六：08:00~19:00周日：08:00~18:00造成不便，敬請見", "url": "https://jiang-ji.com/news/c1", "author": "www.somiya.com.tw", "date_badge": "2026/09/01", "must_try": "", "warnings": ""}, {"id": 38, "platform": "blogs", "platform_label": "食記文章", "title": "江記華隆肉乾肉紙 - 購物網站", "content": "0 加入成功！！ 加入失敗！！\n肉紙系列 江記華隆招牌肉紙\n江記華隆招牌肉紙\n肉乾系列 豬肉乾系列 牛肉乾系列\n肉鬆肉舖系列 豬肉鬆系列 肉舖系列 海味魚蝦系列\n鯛魚杏仁紙(100g) 售價320\n杏仁豬肉+杏仁鯛魚紙... 售價710\n櫻花蝦+鯛魚杏仁紙超... 售價740\n香脆杏仁豬肉紙(180g) 售價390\n原味豬肉紙(200g) 售價390\n菲力豬肉乾(300g) 售價360\n新品 江記華隆杏仁蛋紙 售價:250 售價:200 放入購物車\n江記華隆杏仁蛋紙\n新品 江記華隆板腱牛肉乾 售價:600 售價:500 商品停售中!\n江記華隆板腱牛肉乾\n新品 特價 【大眼蝦】江記華隆聯名肉鬆... 售價459 售價359 放入購物車\n【大眼蝦】江記華隆聯名肉鬆...\n新品 江記華隆精選極品腰果 售價:260 售價:240 放入購物車\n江記華隆精選極品腰果\n新品 江記華隆精選極品腰果禮盒(2入) 售價:620 售價:520 放入購物車\n江記華隆精選極品腰果禮盒(2入)\n新品 和牛牛肉乾 售價:600 售價:500 放入購物車\n新品 杏仁豬肉+杏仁鯛魚紙超值組(... 售價:790 售價:710 放入購物車\n杏仁豬肉+杏仁鯛魚紙超值組(...\n新品 櫻花蝦+鯛魚杏仁紙超值組合(... 售價:820 售價:740 放入購物車\n櫻花蝦+鯛魚杏仁紙超值組合(...\n豬肉脯(300g) 售價:", "url": "https://www.jiang-ji.com/product/new", "author": "www.somiya.com.tw", "date_badge": "2026/09/01", "must_try": "", "warnings": ""}]}, {"id": 4, "day_number": 1, "start_time": "16:15 - 16:50", "end_time": "", "category": "attraction", "category_label": "景點散策", "stamp": "景", "tone": "sage", "title": "心中山線形公園｜寶可夢「星願奇幻聖誕樹」（白天快閃／先卡位）", "area": "捷運中山站 4 號出口旁", "address": "", "maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E4%B8%AD%E5%B1%B1%E7%B7%9A%E5%BD%A2%E5%85%AC%E5%9C%92+%E6%8D%B7%E9%81%8B%E4%B8%AD%E5%B1%B1%E7%AB%994%E8%99%9F%E5%87%BA%E5%8F%A3", "transport_note": "從心中山公園步行約 3 分鐘即可抵達承德路一段 waku waku kitchen。", "opening_hours": "2026/12/04 – 2027/01/03 戶外全天開放（傍晚起點燈）", "booking_required": false, "booking_ref": "", "estimated_cost": null, "actual_cost": null, "currency": "TWD", "is_rain_backup": false, "must_try": "10 米高白色主視覺寶可夢「星願奇幻聖誕樹」，有皮卡丘、妙蛙種子、寶貝球與雪花投影！先看白天版比較好拍空景，晚餐後再來看夜間點燈版。", "avoid_notes": "", "public_note": "若下午集合較晚直接趕 17:00 餐廳，這段可自動併入「18:45 晚餐後賞燈」時段。", "private_note": "", "rating": null, "post_trip_review": "", "refs": [{"id": 49, "platform": "blogs", "platform_label": "食記文章", "title": "2026台北聖誕樹盤點！20米聖誕樹、寶可夢、哥吉拉　3大雙北耶誕打卡路線", "content": "懶人包｜從信義區20米金色聖誕樹、史努比與寶可夢造景，到卡娜赫拉主題燈區，整理雙北熱門耶誕主題拍照景點、展期資訊及週末踩點路線。\n2026台北聖誕樹有哪些必拍景點？從紫色水晶樹、寶可夢、哥吉拉及史努比主題造景一次整理。\n新北歡樂耶誕城今年與卡娜赫拉的小動物合作，打造「萌幻飛行號」主燈，林口三井也有泰迪熊聖誕茶會，雙北熱門景點與展期一次看。\n另整理3條雙北聖誕打卡路線，涵蓋信義區、北車中山至東區，以及新北景點分區安排，方便規劃週末拍照行程。\n每到12月，台北街頭陸續換上耶誕裝飾，從百貨公司的巨型聖誕樹、人氣角色聯名造景，到充滿節慶氛圍的燈光裝置，都成為民眾拍照打卡的熱門地點。2026年台北耶誕景點各有特色，不只有信義區20米高的香檳金聖誕樹，還有寶可夢、哥吉拉、史努比等人氣角色登場，無論偏好夢幻造景、人氣IP，或是大型燈飾，都有值得造訪的拍照地點。\n《網路溫度計DailyView》整理2026年台北聖誕樹與特色打卡景點，從信義區、台北車站、中山商圈到東區、南港，另外也收錄新北歡樂耶誕城與林口三井OUTLET，提供展出期間及活動亮點，方便民眾規劃今年的耶誕拍照行程。\n2026台北聖誕樹推薦\n新光三越信義新天地A11｜20米香檳金「星願萬象聖誕樹」\n新光三越信義新天地A11今年以「星願萬象」為主題，打造高達20米的香檳金聖誕樹，樹身結合約7萬顆燈泡與星星裝飾，金色光芒在夜間格外醒目。除了", "url": "https://dailyview.tw/popular/detail/34264", "author": "戴婧雯", "date_badge": "2026/12/05", "must_try": "", "warnings": ""}, {"id": 55, "platform": "blogs", "platform_label": "食記文章", "title": "北市中山站耶誕燈海12/3點亮　1公里森林光廊、極光隧道必拍", "content": "▲捷運中山站4號出口後方，可見金色燈串自樹梢垂掛而下。（圖／北捷提供，下同）\n記者彭懷玉／台北報導\n台北捷運公司近日已在心中山線形公園、心雙連線形公園裝設耶誕燈飾，將於12月3日正式點燈，長達近1公里的夢幻光廊將一路閃亮至明年3月1日；而捷運大安森林公園站內也同步點亮一棵逾5公尺高的精靈仙子耶誕樹，陪民眾歡度佳節。\n▲心中山線形公園、心雙連線形公園燈飾將從12月3日一路閃亮至明年3月1日。\n「捷運光聚落」今年以「夜光台北」為主題，將心中山線形公園南、北段及心雙連線形公園妝點成夜間光廊。從中山站4號出口後方一路往雙連站方向走，沿途可見暖金色燈串從枝頭垂落成光瀑，點點白光環繞樹幹，七彩燈柱點綴步道。抬頭可見蝴蝶與蜻蜓燈飾輕拍翅膀，隨著燈光亮起，宛如走進一座光影交織的城市森林。\n▲▼「晚安留言所」則設置一座長約5公尺、寬高各約3.5公尺的巨型「捷米」；吉祥物捷米以不同造型現身。\n心中山「晚安留言所」則設置一座長約5公尺、寬高各約3.5公尺的巨型「捷米」，戴著睡帽、閉眼散發柔和暖光，周邊搭配暖心語錄燈箱，為夜間散步增添療癒氛圍。裝置周圍還以月球燈及草叢間繽紛的球狀燈飾妝點，營造出靜謐又帶點童趣的場景。\n▲裝置周圍還以月球燈及草叢間繽紛的球狀燈飾妝點。（圖／記者彭懷玉攝）\n▲「夜光雜貨店」將茄芷袋、麵茶粉、葡萄糖果及彈珠汽水等日常零食與童玩化作燈飾。（圖／北捷提供）\n另一處「夜光雜貨店」則以", "url": "https://travel.ettoday.net/article/3281360.htm", "author": "彭懷玉", "date_badge": "2026/12/01", "must_try": "", "warnings": ""}]}, {"id": 5, "day_number": 1, "start_time": "17:00", "end_time": "18:45", "category": "restaurant", "category_label": "美食餐廳", "stamp": "食", "tone": "accent", "title": "waku waku kitchen（已訂位 17:00）", "area": "捷運中山站 6 號出口（承德路一段87號）", "address": "台北市大同區承德路一段87號", "maps_url": "https://www.google.com/maps/search/?api=1&query=waku+waku+kitchen+%E6%89%BF%E5%BE%B7%E8%B7%AF%E4%B8%80%E6%AE%B587%E8%99%9F", "transport_note": "捷運中山站 6 號出口步行約 2 分鐘，純白獨棟兩層樓建築。", "opening_hours": "11:00–21:30（低消一人一份餐點或飲品，另加 10% 服務費）", "booking_required": true, "booking_ref": "", "estimated_cost": null, "actual_cost": null, "currency": "TWD", "is_rain_backup": false, "must_try": "① 每日限量酸種披薩（17:00 時段剛好出爐限量 20 份！首推「藍紋乳酪蜂蜜生火腿酸種披薩 $349」） ② 檸檬柑醋唐揚炸雞 ($190) ③ 南蠻唐揚雞肉十種蔬菜定食 ($290) ④ 琥珀三溫糖布丁 ($110) ⑤ 冰搖黃檸檬蘇打 / 水果系飲品", "avoid_notes": "進場請第一時間掃桌邊 QR Code 搶點 17:00 限量酸種披薩（晚了容易售完）；部分網友反映雙人桌桌面偏小、週末用餐時段人多較吵雜；「烤透抽明太子清炒雙槽麵」麵體偏軟湯汁偏多，依個人口感選擇。", "public_note": "已有預約 17:00 席次，建議大家 16:50 左右先在店門口會合。", "private_note": "", "rating": null, "post_trip_review": "", "refs": [{"id": 65, "platform": "blogs", "platform_label": "食記文章", "title": "Waku Waku Kitchen中山站美食｜純白系餐廳，酸種披薩、定食、義大利麵都好吃", "content": "Waku Waku Kitchen｜中山站美食推薦，酸種披薩、日式定食、義大利麵一次吃，餐點好吃但聊天有點辛苦\n最近中山站周邊又多了一間很有話題的新餐廳『Waku Waku Kitchen』，純白色的獨棟建築就在承德路上，從外觀看起來很像一間設計感咖啡廳，實際走進去才發現餐點選擇比想像中豐富，從日式定食、義大利麵到酸種披薩都有，下午想喝杯飲料、吃點東西也沒問題。\n這次和朋友來 Waku Waku Kitchen 吃飯，原本是被空間吸引，吃完之後反而覺得餐點比裝潢更符合我期待。我們三個人點了三種完全不同的主餐，南蠻唐揚雞肉十種蔬菜定食、烤透抽明太子清炒雙槽麵以及瑪格麗特酸種披薩，居然每一道都很合我的胃口，沒有踩雷。\n不過有優點當然也有我覺得比較可惜的地方。Waku Waku Kitchen 店裡的隔音和吸音效果沒有想像中好，這次大家講話其實都有控制音量，現場也沒有哪一桌特別吵，但聲音很容易混在一起。我跟朋友坐在同一桌，有時還要提高音量才聽得清楚對方在說什麼。如果你是來吃飯，我自己滿喜歡這間；如果主要目的是找一間安靜的中山站咖啡廳好好聊天，這點就要先考慮一下。\nWaku Waku Kitchen店家資訊與交通方式\nWaku Waku Kitchen在哪裡？中山站餐廳交通方式\nWaku Waku Kitchen用餐環境｜純白建築採光漂亮，實際坐下來卻有個小缺點\nWaku Waku Kit", "url": "https://stancylife.com/waku-waku-kitchen", "author": "Stancy", "date_badge": "2026/11/08", "must_try": "", "warnings": ""}, {"id": 66, "platform": "blogs", "platform_label": "食記文章", "title": "waku waku kitchen｜中山站新開幕美食，最推薦每日限量的酸種pizza", "content": "============================== ==============================\n地址：臺北市大同區承德路一段87號\n電話：(02)2521-7881\n營業時間：11:00-21:30\n低消：一人一份餐點或飲料\n相關連結： Instagram\n訂位方式：可電話預約，無線上訂位\n付款方式：現金、刷卡(加收10%服務費)\nwaku waku kitchen怎麼去?交通方式\n《waku waku kitchen》 依舊是在中山站，不過不是原本1號2號出口，新光三越那區。\n新開幕的 《waku waku kitchen》 坐落在承德路上，搭捷運到中山站走6號出口，步行約4分鐘的距離就會到達。\nwaku waku kitchen環境境空間\n《waku waku kitchen》 是兩層樓的獨棟空間，大面落地窗加上明顯的品牌logo高掛在建築物上。\n一走近就會發現，當天的好天氣，金屬搭配純白風格，跟背後的藍天相輝映，很簡約的風格。\n有順利訂到週末的位置，抵達的時候發現門口大排長龍，原本站在旁邊等候排隊隊伍進去。\n後來才發現那是現場排隊的隊伍，如果有預先訂位，可以直接入內跟店員進行確認。\n《waku waku kitchen》 是可以先 電話預約 的喔！\nwaku waku kitchen一樓空間\n《waku waku kitchen》 一樓是長型的用餐", "url": "https://www.ringring.com.tw/ringring4747", "author": "vivian", "date_badge": "2026/08/07", "must_try": "", "warnings": ""}, {"id": 67, "platform": "blogs", "platform_label": "食記文章", "title": "Waku Waku Kitchen 中山站新店開箱！酸種披薩每日限量｜蒜辣檸檬蛤蜊雙槽麵 必吃推薦", "content": "Waku Waku 旗下全新品牌 Waku Waku Kitchen 以嶄新樣貌登場，打造結合日式洋食與舒適空間的用餐體驗，一走進店內，就能感受到日式簡約風格帶來的溫暖氛圍，木質元素搭配柔和燈光，營造出寬敞又放鬆的用餐環境，無論是朋友聚餐或約會都很適合！\n▼ 檸檬柑醋唐揚炸雞＄190（單點）、推薦點套餐會比較划算\n▼ 唐揚雞炸得外酥內嫩，咬下去肉質鮮嫩多汁又十分入味，即使不沾醬單吃也很美味！\n▼ 醬料本身則帶有淡淡柚子香氣，酸甜清爽，唐揚雞沾點醬料後吃下，增添了一抹微甜果香。不過比起搭配唐揚雞，我反而更喜歡拿來拌著一旁的生菜一起享用，清新風味與生菜更搭配\n▼ 蒜辣檸檬蛤蜊雙槽麵＄299\n▼ 麵條選用了較少見的「雙槽麵」，比起一般義大利麵更具彈性與嚼勁\n這次選擇的是減辣版本，對我來說辣度恰到好處！入口先是蒜頭與洋蔥拌炒後濃郁的香氣，接著隱約能感受到檸檬與九層塔帶來的清新香氣，彼此相互襯托卻不搶味！醬汁炒至完美乳化，緊緊包覆每一根麵條，濃郁的蒜香與鮮甜蛤蠣精華完美結合，尾韻還帶著淡淡海鮮鮮味，讓人忍不住一口接著一口停不下來\n▼ 藍紋乳酪蜂蜜生火腿酸種披薩 ＄349\n提到藍紋起司，許多人第一印象都是表面佈滿藍色紋路，以及濃烈的發酵香氣，因此常常讓人望之卻步。不過 Waku Waku Kitchen 卻巧妙地將藍紋起司與生火腿、蜂蜜、生蛋結合，推出一款令人驚艷的酸種披薩，就算平時不太敢吃藍", "url": "https://foodybirdtravel.com/archives/9452", "author": "REE", "date_badge": "2026/08/09", "must_try": "", "warnings": ""}, {"id": 68, "platform": "blogs", "platform_label": "食記文章", "title": "【台北餐廳推薦。中山站】waku waku kitchen~必點酸種披薩", "content": "waku waku kitchen 鄰近中山站六號出口，位於承德路上獨棟的建築停車：嘟嘟房建成公園地下停車場假日晚餐時間，用餐客人很多，其中一隅2大1小使用2人座位，用餐桌面空間蠻小的，還好菜一道一道上，吃完再上下一道菜單：提供前菜、每日限量的酸種pizza、義大利麵、定食、飲料，點餐直接掃描桌上的QR code...", "url": "https://christy0104.pixnet.net/blog/posts/927041604945858052", "author": "christy愛吃愛旅遊", "date_badge": "2026/08/09", "must_try": "", "warnings": ""}, {"id": 70, "platform": "blogs", "platform_label": "食記文章", "title": "中山姊妹探店新地標‼️ Waku Waku 中山開新店了😻全新獨棟、高顏值水果系菜單🍊-發胖版｜PopDaily 波波黛莉", "content": "台北近期最夯的咖啡廳\n剛開幕現場候位竟然300多組‼️\n最愛的Waku Waku 中山開新店了😻\n改名叫Waku Waku Kitchen .ᐟ.ᐟ.ᐟ\nhttps://www.instagram.com/reel/DbGNMytgSl7/?igsh=MXUwNTZleWh5aHlpYw==\n位置在中山 獨棟兩層樓超漂亮\n全新菜單也都很有創意走水果風味擺盤很美🍊\n超級夏天～ 🫧✨\n想吃披薩的記得早點去 每天限量\n我們晚上去就沒有了（哭\n🥗 紅甘生魚片佐橄欖油柳橙 $290\n🍋 蒜辣檸檬蛤蜊雙槽麵 $299\n🦑 烤透抽明太子清炒雙槽麵 $289\n義大利麵體超特別 烤透抽義大利麵尾韻有很酷的梅子味\n🍋‍🟩 檸檬柑醋唐揚炸雞$190\n🍓 草莓果實奶蓋氣泡飲 $160\n🍮 琥珀三溫糖布丁 $110\n招牌布丁必點 走紥實布丁口感 上面還有鮮奶油🧁\n📍@wakuwaku_taipei\n✨大家如果喜歡可以追蹤我的IG食帳\n裡面有介紹更多詳細的美食資訊唷～\n🏷️IG:cala_food\nhttps://instagram.com/cala_food?igshid=NmNmNjAwNzg=\n（點進去是正常的）\n#中山美食 #中山 #中山咖啡廳 #台北咖啡廳 #台北義大利麵", "url": "https://www.popdaily.com.tw/forum/food/1662661", "author": "Cala_food", "date_badge": "2026/07/30", "must_try": "", "warnings": ""}]}, {"id": 6, "day_number": 1, "start_time": "18:45 - 20:00", "end_time": "", "category": "attraction", "category_label": "景點散策", "stamp": "景", "tone": "sage", "title": "中山皮卡丘聖誕樹夜間點燈 × 夜光台北燈海散步", "area": "心中山線形公園 ～ 心雙連線形公園", "address": "", "maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E4%B8%AD%E5%B1%B1%E7%B7%9A%E5%BD%A2%E5%85%AC%E5%9C%92+%E6%8D%B7%E9%81%8B%E4%B8%AD%E5%B1%B1%E7%AB%99", "transport_note": "從 waku waku kitchen 散步 3 分鐘回中山站 4 號出口，沿線形公園一路逛到雙連站。", "opening_hours": "燈海展期 2026/12/03 – 2027/03/01（夜間亮燈）", "booking_required": false, "booking_ref": "", "estimated_cost": null, "actual_cost": null, "currency": "TWD", "is_rain_backup": false, "must_try": "晚間亮燈後的 10 米皮卡丘「星願奇幻聖誕樹」（含雪花投影）＋ 1 公里「夜光台北」光廊（巨型睡帽捷米「晚安留言所」、懷舊「夜光雜貨店」、大象的夜光森林、桃紅爵士拱橋）。", "avoid_notes": "", "public_note": "吃飽剛好逛燈海消食拍照，沿途也可逛赤峰街選物小店。", "private_note": "", "rating": null, "post_trip_review": "", "refs": [{"id": 49, "platform": "blogs", "platform_label": "食記文章", "title": "2026台北聖誕樹盤點！20米聖誕樹、寶可夢、哥吉拉　3大雙北耶誕打卡路線", "content": "懶人包｜從信義區20米金色聖誕樹、史努比與寶可夢造景，到卡娜赫拉主題燈區，整理雙北熱門耶誕主題拍照景點、展期資訊及週末踩點路線。\n2026台北聖誕樹有哪些必拍景點？從紫色水晶樹、寶可夢、哥吉拉及史努比主題造景一次整理。\n新北歡樂耶誕城今年與卡娜赫拉的小動物合作，打造「萌幻飛行號」主燈，林口三井也有泰迪熊聖誕茶會，雙北熱門景點與展期一次看。\n另整理3條雙北聖誕打卡路線，涵蓋信義區、北車中山至東區，以及新北景點分區安排，方便規劃週末拍照行程。\n每到12月，台北街頭陸續換上耶誕裝飾，從百貨公司的巨型聖誕樹、人氣角色聯名造景，到充滿節慶氛圍的燈光裝置，都成為民眾拍照打卡的熱門地點。2026年台北耶誕景點各有特色，不只有信義區20米高的香檳金聖誕樹，還有寶可夢、哥吉拉、史努比等人氣角色登場，無論偏好夢幻造景、人氣IP，或是大型燈飾，都有值得造訪的拍照地點。\n《網路溫度計DailyView》整理2026年台北聖誕樹與特色打卡景點，從信義區、台北車站、中山商圈到東區、南港，另外也收錄新北歡樂耶誕城與林口三井OUTLET，提供展出期間及活動亮點，方便民眾規劃今年的耶誕拍照行程。\n2026台北聖誕樹推薦\n新光三越信義新天地A11｜20米香檳金「星願萬象聖誕樹」\n新光三越信義新天地A11今年以「星願萬象」為主題，打造高達20米的香檳金聖誕樹，樹身結合約7萬顆燈泡與星星裝飾，金色光芒在夜間格外醒目。除了", "url": "https://dailyview.tw/popular/detail/34264", "author": "戴婧雯", "date_badge": "2026/12/05", "must_try": "", "warnings": ""}, {"id": 55, "platform": "blogs", "platform_label": "食記文章", "title": "北市中山站耶誕燈海12/3點亮　1公里森林光廊、極光隧道必拍", "content": "▲捷運中山站4號出口後方，可見金色燈串自樹梢垂掛而下。（圖／北捷提供，下同）\n記者彭懷玉／台北報導\n台北捷運公司近日已在心中山線形公園、心雙連線形公園裝設耶誕燈飾，將於12月3日正式點燈，長達近1公里的夢幻光廊將一路閃亮至明年3月1日；而捷運大安森林公園站內也同步點亮一棵逾5公尺高的精靈仙子耶誕樹，陪民眾歡度佳節。\n▲心中山線形公園、心雙連線形公園燈飾將從12月3日一路閃亮至明年3月1日。\n「捷運光聚落」今年以「夜光台北」為主題，將心中山線形公園南、北段及心雙連線形公園妝點成夜間光廊。從中山站4號出口後方一路往雙連站方向走，沿途可見暖金色燈串從枝頭垂落成光瀑，點點白光環繞樹幹，七彩燈柱點綴步道。抬頭可見蝴蝶與蜻蜓燈飾輕拍翅膀，隨著燈光亮起，宛如走進一座光影交織的城市森林。\n▲▼「晚安留言所」則設置一座長約5公尺、寬高各約3.5公尺的巨型「捷米」；吉祥物捷米以不同造型現身。\n心中山「晚安留言所」則設置一座長約5公尺、寬高各約3.5公尺的巨型「捷米」，戴著睡帽、閉眼散發柔和暖光，周邊搭配暖心語錄燈箱，為夜間散步增添療癒氛圍。裝置周圍還以月球燈及草叢間繽紛的球狀燈飾妝點，營造出靜謐又帶點童趣的場景。\n▲裝置周圍還以月球燈及草叢間繽紛的球狀燈飾妝點。（圖／記者彭懷玉攝）\n▲「夜光雜貨店」將茄芷袋、麵茶粉、葡萄糖果及彈珠汽水等日常零食與童玩化作燈飾。（圖／北捷提供）\n另一處「夜光雜貨店」則以", "url": "https://travel.ettoday.net/article/3281360.htm", "author": "彭懷玉", "date_badge": "2026/12/01", "must_try": "", "warnings": ""}]}, {"id": 7, "day_number": 1, "start_time": "彈性備案", "end_time": "", "category": "cafe", "category_label": "咖啡甜點", "stamp": "咖", "tone": "amber", "title": "【晚集合／雨天彈性】晚餐後再去買亞當他媽可麗餅", "area": "晴光商圈（農安街2巷21號）", "address": "", "maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%9E%E7%95%B6%E4%BB%96%E5%AA%BD%E5%8F%AF%E9%BA%97%E9%A4%85+%E8%BE%B2%E5%AE%89%E8%A1%972%E5%B7%B721%E8%99%9F", "transport_note": "若從中山／雙連逛完燈海想吃宵夜甜點，可從民權西路站或中山國小站過去（週六開到 20:30）。", "opening_hours": "週六 13:30–20:30", "booking_required": false, "booking_ref": "", "estimated_cost": null, "actual_cost": null, "currency": "TWD", "is_rain_backup": true, "must_try": "", "avoid_notes": "", "public_note": "專門留給「如果下午比較晚才集合，先去江記華隆買肉乾再吃 waku waku」時的備案；注意 20:30 打烊建議 20:00 前抵達。", "private_note": "", "rating": null, "post_trip_review": "", "refs": []}], "flags": {"has_flights_hotels": false, "has_budget": false, "estimated_sum": 0.0, "actual_sum": null, "has_packing": false, "has_rain_backup": true, "has_reviews": false}}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("trip-data").textContent);
+    const state = { day: "all", filter: "all", query: "" };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function renderOptionalSections() {
+      const root = document.getElementById("optional-sections");
+      const blocks = [];
+      const flags = DATA.flags;
+
+      if (DATA.trip.tips || flags.has_budget || flags.has_reviews) {
+        let stripHtml = '<div class="info-strip">';
+        if (DATA.trip.tips) {
+          stripHtml += `<div class="notebook-card"><div class="card-heading"><span>📌 行前提醒</span></div><div style="font-size:13.5px;white-space:pre-line;">${esc(DATA.trip.tips)}</div></div>`;
+        }
+        if (flags.has_budget) {
+          const cur = esc(DATA.trip.currency || "TWD");
+          const budgetTxt = DATA.trip.budget_total != null ? `${cur} ${Number(DATA.trip.budget_total).toLocaleString()}` : "未設總上限";
+          const estTxt = `${cur} ${Number(flags.estimated_sum || 0).toLocaleString()}`;
+          const actTxt = (!DATA.public_safe && flags.actual_sum) ? `<br>實際紀錄：<strong>${cur} ${Number(flags.actual_sum).toLocaleString()}</strong>` : "";
+          stripHtml += `<div class="notebook-card"><div class="card-heading"><span>💴 預算與預估花費</span></div><div style="font-size:13.5px;">預算上限：<strong>${budgetTxt}</strong><br>行程預估：<strong>${estTxt}</strong>${actTxt}</div></div>`;
+        }
+        if (DATA.trip.post_trip_summary) {
+          stripHtml += `<div class="notebook-card"><div class="card-heading"><span>📝 旅後總結</span></div><div style="font-size:13.5px;white-space:pre-line;">${esc(DATA.trip.post_trip_summary)}</div></div>`;
+        }
+        stripHtml += '</div>';
+        blocks.push(stripHtml);
+      }
+
+      if (flags.has_flights_hotels) {
+        const fhCards = DATA.flights_hotels.map(fh => `
+          <div class="fh-item">
+            <div><span class="fh-kind">${esc(fh.kind.toUpperCase())}</span><strong>${esc(fh.title)}</strong></div>
+            ${fh.time_text ? `<div>🕒 ${esc(fh.time_text)}</div>` : ""}
+            ${fh.location ? `<div>📍 ${esc(fh.location)}</div>` : ""}
+            ${fh.booking_ref ? `<div>🔖 代號：<code>${esc(fh.booking_ref)}</code></div>` : ""}
+            ${fh.note ? `<div style="color:var(--muted)">${esc(fh.note)}</div>` : ""}
+          </div>`).join("");
+        const stayCards = DATA.days.filter(d => d.stay_name).map(d => `
+          <div class="fh-item">
+            <div><span class="fh-kind">DAY ${d.day_number} 住宿</span><strong>${esc(d.stay_name)}</strong></div>
+            ${d.stay_maps_url ? `<a href="${esc(d.stay_maps_url)}" target="_blank" rel="noopener">開啟住宿地圖 →</a>` : ""}
+          </div>`).join("");
+        blocks.push(`
+          <details class="drawer-panel">
+            <summary><span>✈️ 交通票券與住宿資訊</span><span style="color:var(--muted);font-size:12px;">點擊展開</span></summary>
+            <div class="drawer-body"><div class="fh-grid">${fhCards}${stayCards}</div></div>
+          </details>`);
+      }
+
+      if (flags.has_packing) {
+        const storageKey = "travel_helper_pack_" + (DATA.trip.slug || "trip");
+        let savedState = {};
+        try { savedState = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch {}
+        const packHtml = DATA.packing_list.map((p, idx) => {
+          const checked = savedState[idx] !== undefined ? savedState[idx] : !!p.checked;
+          return `<label class="pack-item ${checked ? "done" : ""}"><input type="checkbox" data-pack-idx="${idx}" ${checked ? "checked" : ""}><span>${esc(p.label)}</span></label>`;
+        }).join("");
+        blocks.push(`
+          <details class="drawer-panel">
+            <summary><span>🎒 行前檢查清單（可離線勾選暫存）</span><span style="color:var(--muted);font-size:12px;">${DATA.packing_list.length} 項</span></summary>
+            <div class="drawer-body"><div class="pack-grid" id="pack-grid">${packHtml}</div></div>
+          </details>`);
+      }
+
+      root.innerHTML = blocks.join("");
+      const packGrid = document.getElementById("pack-grid");
+      if (packGrid) {
+        const storageKey = "travel_helper_pack_" + (DATA.trip.slug || "trip");
+        packGrid.addEventListener("change", (ev) => {
+          const inp = ev.target;
+          if (!inp || inp.type !== "checkbox") return;
+          inp.closest(".pack-item").classList.toggle("done", inp.checked);
+          const next = {};
+          packGrid.querySelectorAll("input[type=checkbox]").forEach(el => { next[el.dataset.packIdx] = el.checked; });
+          try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch {}
+        });
+      }
+    }
+
+    function renderControls() {
+      const dayTabs = document.getElementById("day-tabs");
+      const dayBtns = [`<button class="pill ${state.day === "all" ? "active" : ""}" data-day="all">全部日程</button>`];
+      DATA.days.forEach(d => {
+        dayBtns.push(`<button class="pill ${state.day === String(d.day_number) ? "active" : ""}" data-day="${d.day_number}">Day ${d.day_number}${d.date_str ? " (" + esc(d.date_str.slice(5)) + ")" : ""}</button>`);
+      });
+      dayTabs.innerHTML = dayBtns.join("");
+
+      const catFilters = document.getElementById("cat-filters");
+      const defs = [
+        ["all", "全部"],
+        ["food", "🍽️ 美食咖啡"],
+        ["spot", "⛩️ 景點購物"],
+      ];
+      if (DATA.flags.has_rain_backup) defs.push(["rain", "☔ 雨天備案"]);
+      catFilters.innerHTML = defs.map(([k, lbl]) =>
+        `<button class="pill ${state.filter === k ? "active-sage" : ""}" data-filter="${k}">${lbl}</button>`
+      ).join("");
+    }
+
+    function matchesFilter(item) {
+      if (state.filter === "food" && !["restaurant", "cafe"].includes(item.category)) return false;
+      if (state.filter === "spot" && !["attraction", "shopping"].includes(item.category)) return false;
+      if (state.filter === "rain" && !item.is_rain_backup) return false;
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        const hay = [
+          item.title, item.area, item.must_try, item.avoid_notes, item.public_note,
+          item.post_trip_review, item.transport_note,
+          ...(item.refs || []).map(r => r.title + " " + r.content + " " + r.must_try)
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderItinerary() {
+      const root = document.getElementById("itinerary-root");
+      const visibleDays = DATA.days.filter(d => state.day === "all" || String(d.day_number) === state.day);
+      const htmlParts = [];
+
+      visibleDays.forEach(day => {
+        const dayItems = DATA.items.filter(it => it.day_number === day.day_number && matchesFilter(it));
+        if (state.query && dayItems.length === 0 && state.day === "all") return;
+
+        const cardsHtml = dayItems.length ? dayItems.map(it => {
+          const timeText = [it.start_time, it.end_time].filter(Boolean).join(" – ");
+          const costBadge = it.estimated_cost != null ? `<span class="chip">💴 預估 ${esc(it.currency)} ${Number(it.estimated_cost).toLocaleString()}</span>` : "";
+          const refsHtml = (it.refs && it.refs.length) ? `
+            <details class="refs-details">
+              <summary>📚 參考社群 / 食記情報（${it.refs.length} 則）</summary>
+              ${it.refs.map(r => `
+                <div class="ref-card">
+                  <div class="ref-head">
+                    <span>[${esc(r.platform_label)}] ${esc(r.date_badge)} ${r.author ? "· @" + esc(r.author) : ""}</span>
+                    <a href="${esc(r.url)}" target="_blank" rel="noopener">查看原文 ↗</a>
+                  </div>
+                  ${r.title ? `<div style="font-weight:700;margin-bottom:3px;">${esc(r.title)}</div>` : ""}
+                  <div style="white-space:pre-line;">${esc(r.content)}</div>
+                </div>`).join("")}
+            </details>` : "";
+
+          return `
+            <article class="stop-card">
+              <div class="stop-top">
+                <div class="stop-title-wrap">
+                  <span class="stamp-box tone-${esc(it.tone)}">${esc(it.stamp)}</span>
+                  <h3 class="stop-title">${esc(it.title)}</h3>
+                  ${timeText ? `<span class="stop-time">${esc(timeText)}</span>` : ""}
+                </div>
+                ${it.maps_url ? `<a class="map-btn" href="${esc(it.maps_url)}" target="_blank" rel="noopener">🗺️ 地圖導航</a>` : ""}
+              </div>
+              <div class="stop-tags">
+                <span class="chip">${esc(it.category_label)}</span>
+                ${it.area ? `<span class="chip">📍 ${esc(it.area)}</span>` : ""}
+                ${it.opening_hours ? `<span class="chip">⏰ ${esc(it.opening_hours)}</span>` : ""}
+                ${it.transport_note ? `<span class="chip">🚃 ${esc(it.transport_note)}</span>` : ""}
+                ${costBadge}
+                ${it.booking_required ? `<span class="chip chip-book">📌 需預約${it.booking_ref ? "（" + esc(it.booking_ref) + "）" : ""}</span>` : ""}
+                ${it.is_rain_backup ? `<span class="chip chip-rain">☔ 雨天備案</span>` : ""}
+                ${it.rating ? `<span class="chip">⭐ ${it.rating}/5</span>` : ""}
+              </div>
+              <div class="stop-notes">
+                ${it.public_note ? `<div style="white-space:pre-line;">${esc(it.public_note)}</div>` : ""}
+                ${it.must_try ? `<div class="note-box note-must"><strong>✨ 必點／亮點：</strong>${esc(it.must_try)}</div>` : ""}
+                ${it.avoid_notes ? `<div class="note-box note-avoid"><strong>⚠️ 避雷提醒：</strong>${esc(it.avoid_notes)}</div>` : ""}
+                ${it.post_trip_review ? `<div class="note-box note-review"><strong>✍️ 旅後實記：</strong>${esc(it.post_trip_review)}</div>` : ""}
+                ${it.private_note ? `<div class="note-box"><strong>🔒 私人備忘：</strong>${esc(it.private_note)}</div>` : ""}
+              </div>
+              ${refsHtml}
+            </article>`;
+        }).join("") : `<div class="empty-state">此日目前沒有符合條件的行程項目。</div>`;
+
+        htmlParts.push(`
+          <section class="day-section">
+            <div class="day-header">
+              <h2 class="day-title"><span class="day-badge">DAY ${day.day_number}</span>${esc(day.title)} ${day.date_str ? `<small style="color:var(--muted);font-size:14px;font-weight:400;">(${esc(day.date_str)})</small>` : ""}</h2>
+              ${day.stay_name ? `<div class="day-stay">🏨 住宿：<a href="${esc(day.stay_maps_url)}" target="_blank" rel="noopener">${esc(day.stay_name)}</a></div>` : ""}
+            </div>
+            ${day.day_note ? `<div class="day-note">💡 ${esc(day.day_note)}</div>` : ""}
+            <div class="timeline">${cardsHtml}</div>
+          </section>`);
+      });
+
+      root.innerHTML = htmlParts.length ? htmlParts.join("") : `<div class="empty-state">找不到符合搜尋關鍵字的行程項目。</div>`;
+    }
+
+    function toggleAllRefs(open) {
+      document.querySelectorAll(".refs-details").forEach(d => { d.open = open; });
+    }
+
+    document.getElementById("day-tabs").addEventListener("click", ev => {
+      const btn = ev.target.closest("button[data-day]");
+      if (!btn) return;
+      state.day = btn.dataset.day;
+      renderControls();
+      renderItinerary();
+    });
+
+    document.getElementById("cat-filters").addEventListener("click", ev => {
+      const btn = ev.target.closest("button[data-filter]");
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      renderControls();
+      renderItinerary();
+    });
+
+    document.getElementById("search-input").addEventListener("input", ev => {
+      state.query = ev.target.value.trim();
+      renderItinerary();
+    });
+
+    renderOptionalSections();
+    renderControls();
+    renderItinerary();
+    document.getElementById("footer-meta").innerHTML =
+      `TravelHelper 手札產製時間：${esc(DATA.generated_at)} ｜ ` +
+      (DATA.public_safe ? "公開安全版（已自動隱藏訂位代號與私人備忘）" : "完整私人版");
+  </script>
+</body>
+</html>
