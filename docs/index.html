@@ -166,9 +166,358 @@
       font-size: 12px;
       color: var(--muted);
     }
+
+    body.gate-locked { overflow: hidden; }
+    body.gate-locked .wrap { display: none !important; }
+    .gate-overlay {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    body:not(.gate-locked) .gate-overlay { display: none !important; }
+    .gate-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 12px 34px rgba(44, 42, 41, 0.08);
+      text-align: center;
+    }
+    .gate-stamp {
+      display: inline-block;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      padding: 3px 11px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .gate-card h1 {
+      margin: 0 0 6px;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 23px;
+      color: var(--ink);
+    }
+    .gate-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .gate-question-box {
+      background: var(--paper-alt);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .gate-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .gate-q-prompt {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .gate-swap-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .gate-swap-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .gate-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-align: center;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .gate-input:focus { border-color: var(--accent); background: #fff; }
+    .gate-error {
+      min-height: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .gate-submit {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .gate-submit:hover { opacity: 0.93; }
+    .gate-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .gate-remember input { accent-color: var(--sage); width: 15px; height: 15px; }
+    .gate-relock-wrap {
+      margin-top: 8px;
+    }
+    .gate-relock-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .gate-relock-btn:hover { border-color: var(--accent); color: var(--accent); }
+    @keyframes gateShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .gate-shake { animation: gateShake 0.25s ease; }
+
   </style>
 </head>
-<body>
+<body class="gate-locked">
+  <div id="access-gate-mount"></div>
+  <script id="gate-config" type="application/json">{"title": "融 & 羽的旅行手札", "subtitle": "為避免路人誤點，請回答一個小問題即可開啟", "token": "51fd08dec92358d5", "questions": [{"prompt": "融融的生日(月+日)4碼？", "salt": "rong-bday-2026", "hash": "66bfdaf16834e3de2ed0e64a976ad17b188459cc4d8257c22dc50d068a3a439e"}, {"prompt": "羽羽的生日(月+日)4碼？", "salt": "yu-bday-2026", "hash": "c1954d4e37dca8b518e2395277900b047cdae4bb58f5a9aa895d3b16588ddf0e"}]}</script>
+
+  <script>
+    (function () {
+      const cfgEl = document.getElementById("gate-config");
+      const GATE = cfgEl ? JSON.parse(cfgEl.textContent) : null;
+      const callbacks = [];
+      let unlocked = !GATE;
+
+      window.onGateUnlocked = function (fn) {
+        if (typeof fn !== "function") return;
+        if (unlocked) fn();
+        else callbacks.push(fn);
+      };
+
+      if (!GATE || !GATE.questions || !GATE.questions.length) {
+        document.body.classList.remove("gate-locked");
+        unlocked = true;
+        return;
+      }
+
+      const STORAGE_KEY = "th_gate_" + GATE.token;
+      const PERSIST_KEY = "th_gate_persist_" + GATE.token;
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+      function hasValidUnlock() {
+        try {
+          if (sessionStorage.getItem(STORAGE_KEY) === GATE.token) return true;
+        } catch (e) {}
+        try {
+          const raw = localStorage.getItem(PERSIST_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.token === GATE.token && Number(parsed.expiresAt || 0) > Date.now()) {
+              return true;
+            }
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function normalizeGateInput(val) {
+        return String(val ?? "")
+          .replace(/[\uFF01-\uFF5E]/g, function (ch) {
+            return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+          })
+          .replace(/\u3000/g, " ")
+          .trim()
+          .toLowerCase();
+      }
+
+      function sha256Hex(str) {
+        const bytes = new TextEncoder().encode(str);
+        const bitLen = bytes.length * 8;
+        const padLen = ((bytes.length + 8) >>> 6 << 6) + 64;
+        const buf = new Uint8Array(padLen);
+        buf.set(bytes);
+        buf[bytes.length] = 0x80;
+        const view = new DataView(buf.buffer);
+        view.setUint32(padLen - 8, Math.floor(bitLen / 4294967296), false);
+        view.setUint32(padLen - 4, bitLen >>> 0, false);
+
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        let h0=0x6a09e667, h1=0xbb67ae85, h2=0x3c6ef372, h3=0xa54ff53a,
+            h4=0x510e527f, h5=0x9b05688c, h6=0x1f83d9ab, h7=0x5be0cd19;
+        const W = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+            const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+            W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+          }
+          let a=h0, b=h1, c=h2, d=h3, e=h4, f=h5, g=h6, h=h7;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h=g; g=f; f=e; e=(d + temp1) >>> 0; d=c; c=b; b=a; a=(temp1 + temp2) >>> 0;
+          }
+          h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+          h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+        }
+        return [h0,h1,h2,h3,h4,h5,h6,h7]
+          .map(x => x.toString(16).padStart(8, "0"))
+          .join("");
+      }
+
+      function escGate(s) {
+        return String(s ?? "").replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function finishUnlock(rememberDevice) {
+        try { sessionStorage.setItem(STORAGE_KEY, GATE.token); } catch (e) {}
+        if (rememberDevice) {
+          try {
+            localStorage.setItem(PERSIST_KEY, JSON.stringify({
+              token: GATE.token,
+              expiresAt: Date.now() + SEVEN_DAYS_MS
+            }));
+          } catch (e) {}
+        }
+        unlocked = true;
+        document.body.classList.remove("gate-locked");
+        const mount = document.getElementById("access-gate-mount");
+        if (mount) mount.innerHTML = "";
+        while (callbacks.length) {
+          const fn = callbacks.shift();
+          try { fn(); } catch (e) {}
+        }
+      }
+
+      window.lockTravelGate = function () {
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        try { localStorage.removeItem(PERSIST_KEY); } catch (e) {}
+        location.reload();
+      };
+
+      if (hasValidUnlock()) {
+        unlocked = true;
+        document.body.classList.remove("gate-locked");
+        return;
+      }
+
+      let qIdx = Math.floor(Math.random() * GATE.questions.length);
+      const mount = document.getElementById("access-gate-mount");
+      if (!mount) return;
+
+      function renderGateCard() {
+        const q = GATE.questions[qIdx];
+        const swapBtn = GATE.questions.length > 1
+          ? '<button id="gate-swap-btn" class="gate-swap-btn" type="button">🎲 換一題</button>'
+          : "";
+        mount.innerHTML =
+          '<div class="gate-overlay">' +
+            '<form id="gate-form" class="gate-card" autocomplete="off">' +
+              '<span class="gate-stamp">🔒 私人手札通行門檻</span>' +
+              '<h1>' + escGate(GATE.title) + '</h1>' +
+              '<p class="gate-sub">' + escGate(GATE.subtitle) + '</p>' +
+              '<div class="gate-question-box">' +
+                '<div class="gate-q-head"><span>隨機驗證題（' + (qIdx + 1) + ' / ' + GATE.questions.length + '）</span>' + swapBtn + '</div>' +
+                '<div class="gate-q-prompt">' + escGate(q.prompt) + '</div>' +
+              '</div>' +
+              '<input id="gate-answer-input" class="gate-input" type="password" inputmode="numeric" maxlength="12" placeholder="輸入 4 碼數字" autofocus>' +
+              '<div id="gate-error" class="gate-error"></div>' +
+              '<button class="gate-submit" type="submit">確認解鎖手札 →</button>' +
+              '<label class="gate-remember"><input id="gate-remember-cb" type="checkbox"><span>在此裝置記住解鎖（7 天）</span></label>' +
+            '</form>' +
+          '</div>';
+
+        const inp = document.getElementById("gate-answer-input");
+        const err = document.getElementById("gate-error");
+        const form = document.getElementById("gate-form");
+        const swap = document.getElementById("gate-swap-btn");
+        if (inp) inp.focus();
+
+        if (swap) {
+          swap.addEventListener("click", function () {
+            qIdx = (qIdx + 1) % GATE.questions.length;
+            renderGateCard();
+          });
+        }
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          const curQ = GATE.questions[qIdx];
+          const norm = normalizeGateInput(inp ? inp.value : "");
+          const digest = sha256Hex(curQ.salt + ":" + norm);
+          if (digest === curQ.hash) {
+            const remember = !!(document.getElementById("gate-remember-cb") || {}).checked;
+            finishUnlock(remember);
+          } else {
+            if (err) err.textContent = "答案不正確，請再想一下（或點右上換一題）！";
+            form.classList.remove("gate-shake");
+            void form.offsetWidth;
+            form.classList.add("gate-shake");
+            if (inp) { inp.select(); inp.focus(); }
+          }
+        });
+      }
+
+      renderGateCard();
+    })();
+  </script>
+
   <div class="wrap">
     <header class="hero">
       <span class="hero-eyebrow">TRAVEL ARCHIVE</span>
@@ -191,10 +540,10 @@
     </div>
 
     <main id="grid" class="grid"></main>
-    <footer id="archive-footer">TravelHelper 歸檔館更新時間：2026-12-07 14:46</footer>
+    <footer id="archive-footer">TravelHelper 歸檔館更新時間：2026-12-07 15:01<div class="gate-relock-wrap"><button class="gate-relock-btn" type="button" onclick="lockTravelGate()">🔒 重新鎖定手札（防路人誤點）</button></div></footer>
   </div>
 
-  <script id="archive-data" type="application/json">{"site_title": "融 & 羽的旅行手札", "site_subtitle": "紀錄我們每一次出發的美食、風景與共同回憶", "generated_at": "2026-12-07 14:46", "build_ver": "20261207144642", "stats": {"trips": 1, "destinations": 1, "places": 4}, "trips": [{"slug": "2026-12-12_taipei-zhongshan-xmas", "href": "./trips/2026-12-12_taipei-zhongshan-xmas/index.html?v=20261207144642", "title": "【12/12】亞當他媽、肉乾、皮卡丘聖誕樹 - 第一次相遇", "destination": "台北（民權西路站 → 晴光商圈 → 迪化街 → 捷運中山站）", "start_date": "2026-12-12", "end_date": "2026-12-12", "days_count": 1, "status": "planned", "summary": "我們的第一次相遇！下午在民權西路站會合，先吃亞當他媽可麗餅、再到迪化街江記華隆買肉乾、接著看中山皮卡丘聖誕樹，17:00 準時吃 waku waku kitchen 晚餐後再送妳去台北車站搭高鐵回家。主線旁邊有縮排虛線的「順遊靈感」是時間還早或想躲雨時的參考備選！", "overall_rating": null, "item_count": 9, "exported": true, "search_blob": "【12/12】亞當他媽、肉乾、皮卡丘聖誕樹 - 第一次相遇 台北（民權西路站 → 晴光商圈 → 迪化街 → 捷運中山站） 我們的第一次相遇！下午在民權西路站會合，先吃亞當他媽可麗餅、再到迪化街江記華隆買肉乾、接著看中山皮卡丘聖誕樹，17:00 準時吃 waku waku kitchen 晚餐後再送妳去台北車站搭高鐵回家。主線旁邊有縮排虛線的「順遊靈感」是時間還早或想躲雨時的參考備選！  起點集合｜捷運民權西路站 捷運民權西路站（紅線／橘線交會）   亞當他媽可麗餅 晴光商圈（農安街2巷21號） 極致薄脆餅皮可麗餅！網推人氣口味「苦甜巧克力＋大香蕉」（微苦不膩＋整份香蕉很有誠意）、另有 Nutella 榛果巧克力、抹茶，以及燻雞/鮪魚/總匯等鹹口味。  若在晴光時間還早：晴光市場有棚散步 / 雙城街喝手沖咖啡 晴光市場・雙城街（步行 2–4 分鐘） ① 坐下來聊天躲雨：雙城街「m310 CoffeeRoom」喝手沖、或「果實咖啡堂 / 本願豆花店」歇腳 ② 邊逛邊帶小點：晴光紅豆餅（雙城街12巷16-1號）或台灣人ㄟ脆皮鮮奶甜甜圈！  江記華隆商行（買肉乾・肉紙） 大稻埕迪化街北段（迪化街一段311號） 香脆杏仁豬肉紙（180g 約 $390）、原味豬肉紙（200g 約 $390）、菲力豬肉乾（300g 約 $360）、鯛魚／櫻花蝦杏仁紙；現場常可試吃。  若買完肉乾還早：迪化街騎樓散步（滋養最中餅 / 合興壹玖肆柒 / 霞海城隍廟） 迪化街一段北段 → 中南段（步行 2–8 分鐘） ① 滋養製果（迪化街一段247號，距江記華隆步行僅 2 分鐘！門口常有 $50 現烤最中餅配熱茶小歇） ② 合興壹玖肆柒（文青傳統綠豆糕/鬆糕） ③ 聯通漢方花草茶、高建桶店（竹編選物）！  心中山線形公園｜寶可夢「星願奇幻聖誕樹」（皮卡丘聖誕樹） 捷運中山站 4 號出口旁 10 米高白色主視覺寶可夢「星願奇幻聖誕樹」（皮卡丘、妙蛙種子、寶貝球）與周邊心中山「夜光台北」燈飾（捷米晚安留言所、夜光雜貨店）。  若等 17:00 還早或剛好下雨：誠品生活南西 / 赤峰街老屋選物＆咖啡 中山站 1 號/4 號出口旁・赤峰街（步行 2–4 分鐘） ① 雨天首選：誠品生活南西逛選物、書店、生活雜貨 ② 赤峰街巷弄：日本選物店、古著小店、或找間氣氛咖啡（Coffee Stand by me、Tella Tella Cafe、登波咖啡、月霞 Waha Cafe）避雨小坐！  waku waku kitchen（已訂位 17:00 晚餐） 捷運中山站 6 號出口（承德路一段87號） ① 每日限量酸種披薩（17:00 第二波出爐限量 20 份！「藍紋乳酪蜂蜜生火腿酸種披薩 $349」） ② 檸檬柑醋唐揚炸雞 ($190) ③ 南蠻唐揚雞肉十種蔬菜定食 ($290) ④ 琥珀三溫糖布丁 ($110)  前往台北車站搭高鐵回家（雨天可走中山地下街） 捷運中山站 → 台北車站  ", "highlights": ["起點集合｜捷運民權西路站", "亞當他媽可麗餅", "若在晴光時間還早：晴光市場有棚散步 / 雙城街喝手沖咖啡", "江記華隆商行（買肉乾・肉紙）", "若買完肉乾還早：迪化街騎樓散步（滋養最中餅 / 合興壹玖肆柒 / 霞海城隍廟）"]}], "places": [{"name": "waku waku kitchen", "destination": "台北", "area": "中山站 6 號出口（承德路一段87號）", "category": "restaurant", "status": "wishlist", "rating": null, "must_try": "每日限量酸種披薩（11點30份/17點20份）、檸檬柑醋唐揚炸雞、三溫糖布丁", "avoid_notes": "雙人桌較小、週末較吵雜；明太子雙槽麵口感偏軟", "review_note": "", "google_maps_url": ""}, {"name": "心中山線形公園｜寶可夢星願奇幻聖誕樹", "destination": "台北", "area": "捷運中山站 4 號出口", "category": "attraction", "status": "wishlist", "rating": null, "must_try": "10米皮卡丘與寶可夢主樹、雪花投影、夜光台北1公里光廊", "avoid_notes": "", "review_note": "", "google_maps_url": ""}, {"name": "江記華隆商行", "destination": "台北", "area": "迪化街一段311號", "category": "shopping", "status": "wishlist", "rating": null, "must_try": "香脆杏仁豬肉紙、菲力豬肉乾、原味豬肉紙", "avoid_notes": "極薄易碎勿重壓、下午兩點後常排隊、19:00打烊", "review_note": "", "google_maps_url": ""}, {"name": "亞當他媽可麗餅", "destination": "台北", "area": "晴光商圈（農安街2巷21號）", "category": "cafe", "status": "wishlist", "rating": null, "must_try": "現點現做薄脆餅皮可麗餅", "avoid_notes": "無內用、放涼易變軟、單人現做人多需等", "review_note": "", "google_maps_url": ""}]}</script>
+  <script id="archive-data" type="application/json">{"site_title": "融 & 羽的旅行手札", "site_subtitle": "紀錄我們每一次出發的美食、風景與共同回憶", "generated_at": "2026-12-07 15:01", "build_ver": "20261207150134", "stats": {"trips": 1, "destinations": 1, "places": 4}, "trips": [{"slug": "2026-12-12_taipei-zhongshan-xmas", "href": "./trips/2026-12-12_taipei-zhongshan-xmas/index.html?v=20261207150134", "title": "【12/12】亞當他媽、肉乾、皮卡丘聖誕樹 - 第一次相遇", "destination": "台北（民權西路站 → 晴光商圈 → 迪化街 → 捷運中山站）", "start_date": "2026-12-12", "end_date": "2026-12-12", "days_count": 1, "status": "planned", "summary": "我們的第一次相遇！下午在民權西路站會合，先吃亞當他媽可麗餅、再到迪化街江記華隆買肉乾、接著看中山皮卡丘聖誕樹，17:00 準時吃 waku waku kitchen 晚餐後再送妳去台北車站搭高鐵回家。主線旁邊有縮排虛線的「順遊靈感」是時間還早或想躲雨時的參考備選！", "overall_rating": null, "item_count": 9, "exported": true, "search_blob": "【12/12】亞當他媽、肉乾、皮卡丘聖誕樹 - 第一次相遇 台北（民權西路站 → 晴光商圈 → 迪化街 → 捷運中山站） 我們的第一次相遇！下午在民權西路站會合，先吃亞當他媽可麗餅、再到迪化街江記華隆買肉乾、接著看中山皮卡丘聖誕樹，17:00 準時吃 waku waku kitchen 晚餐後再送妳去台北車站搭高鐵回家。主線旁邊有縮排虛線的「順遊靈感」是時間還早或想躲雨時的參考備選！  起點集合｜捷運民權西路站 捷運民權西路站（紅線／橘線交會）   亞當他媽可麗餅 晴光商圈（農安街2巷21號） 極致薄脆餅皮可麗餅！網推人氣口味「苦甜巧克力＋大香蕉」（微苦不膩＋整份香蕉很有誠意）、另有 Nutella 榛果巧克力、抹茶，以及燻雞/鮪魚/總匯等鹹口味。  若在晴光時間還早：晴光市場有棚散步 / 雙城街喝手沖咖啡 晴光市場・雙城街（步行 2–4 分鐘） ① 坐下來聊天躲雨：雙城街「m310 CoffeeRoom」喝手沖、或「果實咖啡堂 / 本願豆花店」歇腳 ② 邊逛邊帶小點：晴光紅豆餅（雙城街12巷16-1號）或台灣人ㄟ脆皮鮮奶甜甜圈！  江記華隆商行（買肉乾・肉紙） 大稻埕迪化街北段（迪化街一段311號） 香脆杏仁豬肉紙（180g 約 $390）、原味豬肉紙（200g 約 $390）、菲力豬肉乾（300g 約 $360）、鯛魚／櫻花蝦杏仁紙；現場常可試吃。  若買完肉乾還早：迪化街騎樓散步（滋養最中餅 / 合興壹玖肆柒 / 霞海城隍廟） 迪化街一段北段 → 中南段（步行 2–8 分鐘） ① 滋養製果（迪化街一段247號，距江記華隆步行僅 2 分鐘！門口常有 $50 現烤最中餅配熱茶小歇） ② 合興壹玖肆柒（文青傳統綠豆糕/鬆糕） ③ 聯通漢方花草茶、高建桶店（竹編選物）！  心中山線形公園｜寶可夢「星願奇幻聖誕樹」（皮卡丘聖誕樹） 捷運中山站 4 號出口旁 10 米高白色主視覺寶可夢「星願奇幻聖誕樹」（皮卡丘、妙蛙種子、寶貝球）與周邊心中山「夜光台北」燈飾（捷米晚安留言所、夜光雜貨店）。  若等 17:00 還早或剛好下雨：誠品生活南西 / 赤峰街老屋選物＆咖啡 中山站 1 號/4 號出口旁・赤峰街（步行 2–4 分鐘） ① 雨天首選：誠品生活南西逛選物、書店、生活雜貨 ② 赤峰街巷弄：日本選物店、古著小店、或找間氣氛咖啡（Coffee Stand by me、Tella Tella Cafe、登波咖啡、月霞 Waha Cafe）避雨小坐！  waku waku kitchen（已訂位 17:00 晚餐） 捷運中山站 6 號出口（承德路一段87號） ① 每日限量酸種披薩（17:00 第二波出爐限量 20 份！「藍紋乳酪蜂蜜生火腿酸種披薩 $349」） ② 檸檬柑醋唐揚炸雞 ($190) ③ 南蠻唐揚雞肉十種蔬菜定食 ($290) ④ 琥珀三溫糖布丁 ($110)  前往台北車站搭高鐵回家（雨天可走中山地下街） 捷運中山站 → 台北車站  ", "highlights": ["起點集合｜捷運民權西路站", "亞當他媽可麗餅", "若在晴光時間還早：晴光市場有棚散步 / 雙城街喝手沖咖啡", "江記華隆商行（買肉乾・肉紙）", "若買完肉乾還早：迪化街騎樓散步（滋養最中餅 / 合興壹玖肆柒 / 霞海城隍廟）"]}], "places": [{"name": "waku waku kitchen", "destination": "台北", "area": "中山站 6 號出口（承德路一段87號）", "category": "restaurant", "status": "wishlist", "rating": null, "must_try": "每日限量酸種披薩（11點30份/17點20份）、檸檬柑醋唐揚炸雞、三溫糖布丁", "avoid_notes": "雙人桌較小、週末較吵雜；明太子雙槽麵口感偏軟", "review_note": "", "google_maps_url": ""}, {"name": "心中山線形公園｜寶可夢星願奇幻聖誕樹", "destination": "台北", "area": "捷運中山站 4 號出口", "category": "attraction", "status": "wishlist", "rating": null, "must_try": "10米皮卡丘與寶可夢主樹、雪花投影、夜光台北1公里光廊", "avoid_notes": "", "review_note": "", "google_maps_url": ""}, {"name": "江記華隆商行", "destination": "台北", "area": "迪化街一段311號", "category": "shopping", "status": "wishlist", "rating": null, "must_try": "香脆杏仁豬肉紙、菲力豬肉乾、原味豬肉紙", "avoid_notes": "極薄易碎勿重壓、下午兩點後常排隊、19:00打烊", "review_note": "", "google_maps_url": ""}, {"name": "亞當他媽可麗餅", "destination": "台北", "area": "晴光商圈（農安街2巷21號）", "category": "cafe", "status": "wishlist", "rating": null, "must_try": "現點現做薄脆餅皮可麗餅", "avoid_notes": "無內用、放涼易變軟、單人現做人多需等", "review_note": "", "google_maps_url": ""}]}</script>
   <script>
     let ARCHIVE = JSON.parse(document.getElementById("archive-data").textContent);
     let activeTab = "trips";
@@ -261,7 +610,8 @@
       render();
     });
     document.getElementById("q").addEventListener("input", ev => { query = ev.target.value.trim(); render(); });
-    render();
+    if (typeof onGateUnlocked === "function") onGateUnlocked(render);
+    else render();
 
     async function syncLatestArchive() {
       if (!location.protocol.startsWith("http")) return;
@@ -281,7 +631,11 @@
           if (kt && remote.stats) kt.textContent = remote.stats.trips;
           if (kd && remote.stats) kd.textContent = remote.stats.destinations;
           if (kp && remote.stats) kp.textContent = remote.stats.places;
-          if (ft && remote.generated_at) ft.textContent = "TravelHelper 歸檔館更新時間：" + remote.generated_at;
+          if (ft && remote.generated_at) {
+            const relock = ft.querySelector(".gate-relock-wrap");
+            const relockHtml = relock ? relock.outerHTML : "";
+            ft.innerHTML = "TravelHelper 歸檔館更新時間：" + esc(remote.generated_at) + relockHtml;
+          }
           render();
         }
       } catch (e) {
