@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的旅行手札歸檔館</title>
+  <style>
+    :root {
+      --bg: #FAF6EE;
+      --bg-dot: #E7DDD0;
+      --paper: #FFFDF9;
+      --paper-alt: #F5EFE4;
+      --ink: #2C2A29;
+      --muted: #7A7067;
+      --border: #E5DACB;
+      --accent: #C86D51;
+      --accent-soft: #FBF0EC;
+      --sage: #52796F;
+      --sage-soft: #EDF4F1;
+      --indigo: #3D5A80;
+      --indigo-soft: #EEF3F8;
+      --hero-bg: linear-gradient(135deg, #F7EFE2 0%, #EFE4D2 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .hero {
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(44, 42, 41, 0.06);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: clamp(24px, 4vw, 34px);
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--accent); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 360px;
+      font-family: inherit;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 12px rgba(44, 42, 41, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 19px;
+    }
+    .meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .open-btn {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .open-btn:hover { opacity: 0.92; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--paper);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="hero-eyebrow">TRAVEL ARCHIVE</span>
+      <h1>我的旅行手札歸檔館</h1>
+      <p>蒐集每一趟旅程的路線、餐廳口袋名單與實地筆記</p>
+    </header>
+
+    <section class="kpi-row">
+      <div class="kpi"><div class="kpi-label">收錄旅程手冊</div><div class="kpi-val">0</div></div>
+      <div class="kpi"><div class="kpi-label">踏足目的地</div><div class="kpi-val">0</div></div>
+      <div class="kpi"><div class="kpi-label">口袋美食／景點</div><div class="kpi-val">0</div></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="pill active" data-tab="trips">📖 歷年旅程手冊</button>
+        <button class="pill" data-tab="places">🍽️ 口袋名單資料庫</button>
+      </div>
+      <input id="q" class="search-input" type="search" placeholder="搜尋去過的城市、店名或心得…">
+    </div>
+
+    <main id="grid" class="grid"></main>
+    <footer>TravelHelper 歸檔館更新時間：2026-12-07 13:42</footer>
+  </div>
+
+  <script id="archive-data" type="application/json">{"site_title": "我的旅行手札歸檔館", "site_subtitle": "蒐集每一趟旅程的路線、餐廳口袋名單與實地筆記", "generated_at": "2026-12-07 13:42", "stats": {"trips": 0, "destinations": 0, "places": 0}, "trips": [], "places": []}</script>
+  <script>
+    const ARCHIVE = JSON.parse(document.getElementById("archive-data").textContent);
+    let activeTab = "trips";
+    let query = "";
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      const q = query.toLowerCase();
+      if (activeTab === "trips") {
+        const list = ARCHIVE.trips.filter(t => t.exported && (!q || t.search_blob.toLowerCase().includes(q)));
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty">尚無已匯出的旅程手冊（或無符合「${esc(query)}」的紀錄）。</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(t => `
+          <article class="card">
+            <div>
+              <h2>${esc(t.title)}</h2>
+              <div class="meta">
+                <span>📍 ${esc(t.destination)}</span>
+                <span>📅 ${esc(t.start_date || "未定日期")}（${t.days_count} 天）</span>
+                ${t.overall_rating ? `<span>⭐ ${t.overall_rating}/5</span>` : ""}
+              </div>
+              ${t.summary ? `<p style="font-size:13.5px;margin:10px 0 6px;">${esc(t.summary)}</p>` : ""}
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
+                ${(t.highlights || []).map(h => `<span class="chip">${esc(h)}</span>`).join("")}
+              </div>
+            </div>
+            <a class="open-btn" href="${esc(t.href)}">打開旅遊手冊 →</a>
+          </article>`).join("");
+      } else {
+        const list = ARCHIVE.places.filter(p => !q || (p.name + " " + p.destination + " " + p.area + " " + p.must_try + " " + p.review_note).toLowerCase().includes(q));
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty">尚無符合的口袋名單紀錄。</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(p => `
+          <article class="card">
+            <div>
+              <h2>${esc(p.name)}</h2>
+              <div class="meta">
+                <span>📍 ${esc(p.destination)} ${esc(p.area)}</span>
+                <span>🏷️ ${esc(p.status)}</span>
+                ${p.rating ? `<span>⭐ ${p.rating}/5</span>` : ""}
+              </div>
+              ${p.must_try ? `<p style="font-size:13px;color:var(--sage);margin:8px 0 4px;">✨ ${esc(p.must_try)}</p>` : ""}
+              ${p.avoid_notes ? `<p style="font-size:13px;color:var(--accent);margin:4px 0;">⚠️ ${esc(p.avoid_notes)}</p>` : ""}
+              ${p.review_note ? `<p style="font-size:13px;margin:6px 0 0;">${esc(p.review_note)}</p>` : ""}
+            </div>
+            ${p.google_maps_url ? `<a class="open-btn" style="background:var(--sage);" href="${esc(p.google_maps_url)}" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>` : ""}
+          </article>`).join("");
+      }
+    }
+
+    document.querySelector(".tabs").addEventListener("click", ev => {
+      const btn = ev.target.closest("button[data-tab]");
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".tabs .pill").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+    document.getElementById("q").addEventListener("input", ev => { query = ev.target.value.trim(); render(); });
+    render();
+  </script>
+</body>
+</html>

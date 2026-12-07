@@ -1,2 +1,5 @@
-# TravelHelper
+# 我的旅行手札歸檔館
+
 蒐集每一趟旅程的路線、餐廳口袋名單與實地筆記
+
+此儲存庫為 **TravelHelper** 產製之靜態旅遊手札歸檔站（透過 GitHub Pages `/docs` 目錄發布）。
